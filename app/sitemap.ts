@@ -1,51 +1,47 @@
 import type { MetadataRoute } from "next"
-import { calculatorCategories, createUrlSlug } from "@/lib/utils/url-slug"
-import { getAllImplementedCalculators } from "@/lib/utils/url-slug"
+import { calculatorCategories, createUrlSlug, getAllImplementedCalculators } from "@/lib/utils/url-slug"
+
+const BASE_URL = "https://diycalculatorpro.com"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://diycalculatorpro.com"
+  const now = new Date()
 
-  const routes: MetadataRoute.Sitemap = [
+  const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
-      lastModified: new Date(),
+      url: BASE_URL,
+      lastModified: now,
       changeFrequency: "daily",
-      priority: 1,
+      priority: 1.0,
     },
     {
-      url: `${baseUrl}/calculators`,
-      lastModified: new Date(),
+      url: `${BASE_URL}/calculators`,
+      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/about-us`,
-      lastModified: new Date(),
+      url: `${BASE_URL}/about-us`,
+      lastModified: now,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.5,
     },
   ]
 
-  // Add category pages (all categories, even if empty)
-  Object.keys(calculatorCategories).forEach((category) => {
-    routes.push({
-      url: `${baseUrl}/calculators/${createUrlSlug(category)}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    })
-  })
+  // Category hub pages
+  const categoryRoutes: MetadataRoute.Sitemap = Object.keys(calculatorCategories).map((category) => ({
+    url: `${BASE_URL}/calculators/${createUrlSlug(category)}`,
+    lastModified: now,
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }))
 
-  // Add only implemented calculator pages
-  const implementedCalculators = getAllImplementedCalculators()
-  implementedCalculators.forEach(({ category, calculator }) => {
-    routes.push({
-      url: `${baseUrl}/calculators/${createUrlSlug(category)}/${createUrlSlug(calculator.name)}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    })
-  })
+  // Individual implemented calculator pages
+  const calculatorRoutes: MetadataRoute.Sitemap = getAllImplementedCalculators().map(({ category, calculator }) => ({
+    url: `${BASE_URL}/calculators/${createUrlSlug(category)}/${createUrlSlug(calculator.name)}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }))
 
-  return routes
+  return [...staticRoutes, ...categoryRoutes, ...calculatorRoutes]
 }
