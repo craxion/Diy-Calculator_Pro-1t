@@ -25,16 +25,18 @@ export function buildMetadata({
 }: PageSEO): Metadata {
   const canonicalUrl = canonical ? `${BASE_URL}${canonical}` : BASE_URL
   const image = ogImage ?? DEFAULT_OG_IMAGE
+  // Use raw title — the root layout's title.template adds " | DIYCalculatorPro" automatically.
+  const fullTitle = `${title} | ${SITE_NAME}`
 
   return {
-    title: `${title} | ${SITE_NAME}`,
+    title,
     description,
     metadataBase: new URL(BASE_URL),
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${title} | ${SITE_NAME}`,
+      title: fullTitle,
       description,
       url: canonicalUrl,
       siteName: SITE_NAME,
@@ -51,7 +53,7 @@ export function buildMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | ${SITE_NAME}`,
+      title: fullTitle,
       description,
       images: [image],
     },

@@ -559,132 +559,24 @@ export default function ExcavationCalculatorClient() {
             )}
           </div>
         </div>
-
-        {/* Supporting Content Sections */}
-        <div className="space-y-6 pt-8">
-          <SupportingContentCard title="How to Use This Calculator">
-            <p>1. Select the shape of your excavation (Rectangular, Trench, or Circular).</p>
-            <p>2. Enter the required dimensions for your chosen shape, selecting the appropriate units for each.</p>
-            <p>
-              3. Choose your soil type or enter custom swell factor and density values. Swell factor accounts for how
-              much soil expands when dug. Density helps estimate weight.
-            </p>
-            <p>4. Input your estimated costs for material disposal, labor, and equipment rental.</p>
-            <p>
-              5. Review the dynamically updated results, including volumes, weight, disposal needs, and a detailed cost
-              breakdown.
-            </p>
-          </SupportingContentCard>
-          <SupportingContentCard title="What is Excavation?">
-            <p>
-              Excavation is the process of moving earth, rock, or other materials with tools, equipment, or explosives.
-              It includes earthwork, trenching, wall shafts, tunneling, and underground. It's a fundamental part of many
-              construction projects, from laying foundations and installing utilities to landscaping and road building.
-            </p>
-          </SupportingContentCard>
-          <SupportingContentCard title="Understanding Soil Swell and Its Impact">
-            <p>
-              Soil swell, also known as bulking, refers to the increase in volume of soil when it is excavated from its
-              natural, compacted state. This happens because the digging process loosens the soil particles and
-              introduces air voids. The swell factor, expressed as a percentage, quantifies this increase. For example,
-              a swell factor of 25% means 1 cubic yard of soil in the ground will become 1.25 cubic yards once
-              excavated.
-            </p>
-            <p>Understanding swell is crucial for: </p>
-            <ul className="list-disc list-inside ml-4">
-              <li>Accurately estimating the amount of material to be hauled away.</li>
-              <li>Sizing dumpsters or trucks correctly for disposal.</li>
-              <li>Budgeting for disposal costs, as these are often based on loose volume.</li>
-            </ul>
-            <p>
-              Different soil types have different swell factors. Clay soils tend to swell more than sandy or gravelly
-              soils.
-            </p>
-          </SupportingContentCard>
-          <SupportingContentCard title="Key Factors Affecting Excavation Cost">
-            <ul className="list-disc list-inside space-y-1">
-              <li>
-                <strong>Volume of Material:</strong> The primary driver – more soil means more work, more disposal.
-              </li>
-              <li>
-                <strong>Soil Type:</strong> Rocky or hard clay soils are more difficult and time-consuming to excavate
-                than loose soil or sand, potentially requiring specialized equipment.
-              </li>
-              <li>
-                <strong>Site Accessibility:</strong> Tight spaces or difficult terrain can slow down work and
-                necessitate smaller, less efficient equipment.
-              </li>
-              <li>
-                <strong>Depth of Excavation:</strong> Deeper excavations may require shoring or benching for safety,
-                adding to time and cost.
-              </li>
-              <li>
-                <strong>Equipment Needed:</strong> The type and size of excavation equipment (e.g., mini-excavator,
-                backhoe, bulldozer) impact rental rates and efficiency.
-              </li>
-              <li>
-                <strong>Disposal Fees:</strong> Costs to transport and dump excavated material at a landfill or
-                processing site can be significant. Distance to disposal site matters.
-              </li>
-              <li>
-                <strong>Labor Rates:</strong> Skilled operator and laborer wages vary by region.
-              </li>
-              <li>
-                <strong>Utility Locates & Permits:</strong> Time and fees associated with identifying and working around
-                underground utilities, and obtaining necessary permits.
-              </li>
-              <li>
-                <strong>Water Table:</strong> Excavating in areas with a high water table may require dewatering
-                efforts.
-              </li>
-            </ul>
-          </SupportingContentCard>
-          <SupportingContentCard title="Excavation Safety Best Practices">
-            <ul className="list-disc list-inside space-y-1">
-              <li>
-                <strong>Call Before You Dig:</strong> Always contact your local utility locating service (e.g., 811 in
-                the US) a few days before starting any excavation to have underground utilities marked. Hitting a
-                utility line can be dangerous and costly.
-              </li>
-              <li>
-                <strong>Trench Safety:</strong> For trenches 5 feet (1.5 meters) deep or greater, protective systems
-                like shoring, sloping, or trench boxes are generally required to prevent cave-ins. Never enter an
-                unprotected trench.
-              </li>
-              <li>
-                <strong>Inspect Excavations Daily:</strong> Check for signs of instability, water seepage, or other
-                hazards before each work shift and after rainstorms.
-              </li>
-              <li>
-                <strong>Keep Heavy Equipment Away from Edges:</strong> Position machinery and spoil piles (excavated
-                soil) at least 2 feet (0.6 meters) from the edge of excavations to prevent collapse.
-              </li>
-              <li>
-                <strong>Provide Safe Access/Egress:</strong> Ladders, stairs, or ramps should be provided in trenches 4
-                feet (1.2 meters) or deeper, and located within 25 feet (7.6 meters) of workers.
-              </li>
-              <li>
-                <strong>Wear Appropriate PPE:</strong> Hard hats, high-visibility clothing, steel-toed boots, and gloves
-                are essential. Respiratory protection may be needed in dusty conditions.
-              </li>
-              <li>
-                <strong>Be Aware of Underground Structures:</strong> Besides utilities, be mindful of foundations,
-                septic tanks, or other buried structures.
-              </li>
-              <li>
-                <strong>Emergency Plan:</strong> Know what to do in case of an emergency, including rescue procedures
-                and emergency contact numbers.
-              </li>
-            </ul>
-          </SupportingContentCard>
-          {/* Add more supporting content cards as needed */}
-        </div>
       </div>
     </TooltipProvider>
   )
 }
 
-// Helper component for consistent input rows
+const TooltipInfo: React.FC<{ text: string }> = ({ text }) => (
+  <Tooltip delayDuration={100}>
+    <TooltipTrigger asChild>
+      <Button variant="ghost" size="icon" className="h-5 w-5 ml-1 p-0">
+        <Info className="h-4 w-4 text-muted-foreground" />
+      </Button>
+    </TooltipTrigger>
+    <TooltipContent className="max-w-xs">
+      <p>{text}</p>
+    </TooltipContent>
+  </Tooltip>
+)
+
 interface DimensionInputRowProps {
   name: keyof ExcavationFormState
   label: string
@@ -730,12 +622,12 @@ const DimensionInputRow: React.FC<DimensionInputRowProps> = ({
   </div>
 )
 
-// Helper component for consistent result items
 interface ResultItemProps {
   label: string
   value: string | number
   tooltip?: string
 }
+
 const ResultItem: React.FC<ResultItemProps> = ({ label, value, tooltip }) => (
   <div className="flex justify-between items-center py-1">
     <span className="text-sm text-muted-foreground flex items-center">
@@ -746,26 +638,3 @@ const ResultItem: React.FC<ResultItemProps> = ({ label, value, tooltip }) => (
   </div>
 )
 
-// Helper component for info tooltips
-const TooltipInfo: React.FC<{ text: string }> = ({ text }) => (
-  <Tooltip delayDuration={100}>
-    <TooltipTrigger asChild>
-      <Button variant="ghost" size="icon" className="h-5 w-5 ml-1 p-0">
-        <Info className="h-4 w-4 text-muted-foreground" />
-      </Button>
-    </TooltipTrigger>
-    <TooltipContent className="max-w-xs">
-      <p>{text}</p>
-    </TooltipContent>
-  </Tooltip>
-)
-
-// Helper for supporting content cards
-const SupportingContentCard: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-  <Card>
-    <CardHeader>
-      <CardTitle className="text-xl md:text-2xl">{title}</CardTitle>
-    </CardHeader>
-    <CardContent className="prose prose-sm md:prose-base max-w-none dark:prose-invert">{children}</CardContent>
-  </Card>
-)
